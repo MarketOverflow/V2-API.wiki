@@ -32,7 +32,21 @@ REST Endpoints:
 Before the affiliates can communicate to our API, they must secure the username 
 and password, which will be required in submitting customer loan data.
 ### SOAP
+
 ### REST
+Our REST API uses [Basic Authentication](https://swagger.io/docs/specification/authentication/basic-authentication/).
+
+You must encode your given username and password joined by a single colon using [base64](https://en.wikipedia.org/wiki/Base64).
+
+You can try encoding sample credentials [here](https://www.base64encode.org).
+
+This value must be supplied in the request header **Authorization: Basic <base64_encoded_credentials>**.
+
+**Example Credentials**: Username: **ovf**  Password: **3KQcd+P$**
+
+**Request Header**: Authorization: **Basic b3ZmIDozS1FjZCtQJA==**
+
+In addition, the API is only accessible via [HTTPS](https://en.wikipedia.org/wiki/HTTPS).
 
 
 ## Customer Loan data as Parameters

@@ -28,23 +28,13 @@ REST Endpoints:
 * https://overflowhub.com.au/api/v1/sell
 
 # Process
-## Affiliate Account
+## Authentication
 Before the affiliates can communicate to our API, they must secure the username 
-and password, which will be required as part of the parameters when submitting a request.
+and password, which will be required in submitting customer loan data.
+### SOAP
+### REST
 
-```
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/" xmlns:lead="http://schemas.datacontract.org/2004/07/Leadmarketplace.Pingtree.Contract">
-   <soapenv:Header/>
-   <soapenv:Body>
-      <tem:Sell>         
-         <tem:lead>            
-            <lead:LeadGenPassword>Password</lead:LeadGenPassword>            
-            <lead:LeadGenUsername>Username</lead:LeadGenUsername>            
-         </tem:lead>
-      </tem:Sell>
-   </soapenv:Body>
-</soapenv:Envelope>
-```
+
 ## Customer Loan data as Parameters
 Collect the information needed for the loan application from your site, which will be filled as 
 parameters to the SOAP message/envelope.  For information about SOAP envelope, please see 

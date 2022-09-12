@@ -60,6 +60,23 @@ This value must be supplied in the request header **Authorization: Basic <base64
 
 In addition, the API is only accessible via [HTTPS](https://en.wikipedia.org/wiki/HTTPS).
 
+## Authentication Error
+If your username or password is incorrect you will received the following response
+
+### SOAP
+```
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+   <s:Body>
+      <s:Fault>
+         <faultcode xmlns:a="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">a:InvalidSecurity</faultcode>
+         <faultstring xml:lang="en-US">An error occurred when verifying security for the message.</faultstring>
+      </s:Fault>
+   </s:Body>
+</s:Envelope>
+
+```
+### REST
+You will receive a response code of **401**.
 
 # Customer Loan data as Parameters
 Collect the information needed for the loan application from your site, which will be filled as 

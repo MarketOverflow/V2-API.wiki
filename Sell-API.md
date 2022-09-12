@@ -84,6 +84,504 @@ parameters to the SOAP message/envelope Or REST parameter.
 
 ## Request Parameter
 The request takes the following parameters:
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Data Type
+   </td>
+   <td>Required
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  
+   <td>ReferenceId
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td>Affiliate Unique Lead Id
+   </td>
+  </tr>
+  <tr>
+   <td>Title
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td>The title of customer. Valid values are:
+
+    Mr
+    Ms
+    Mrs
+    Miss
+   </td>
+  </tr>
+  <tr>
+   <td>FirstName
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The first name of the customer.
+   </td>
+  </tr>
+  <tr>
+   <td>LastName
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The last name of the customer.
+   </td>
+  </tr>
+    <tr>
+   <td>Email
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Required
+
+   </td>
+   <td>The primary email of the customer.
+
+   </td>
+  </tr>
+   <tr>
+   <td>MobileNumber
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Required
+
+   </td>
+   <td>The mobile of the customer.
+
+   </td>
+  </tr>
+    <tr>
+   <td>LandlineNumber
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The landline or home phone of the customer.
+
+   </td>
+  </tr>
+  <tr>
+   <td>DateOfBirth
+   </td>
+   <td>datetime
+   </td>
+   <td>Required
+   </td>
+   <td>The date of birth of customer.
+
+Format required YYYY-MM-DD
+
+e.g. 1976-10-20
+   </td>
+  </tr>
+  <tr>
+   <td>DriversLicense
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td>The driver's license of the customer.
+   </td>
+  </tr>
+
+ <tr>
+   <td colspan="4" >Address
+   </td>
+  </tr>
+  <tr>
+   <td>UnitNumber
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td>The address' unit number of the customer.
+   </td>
+  </tr>
+  <tr>
+   <td>StreetNumber
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The address' street number of the customer.
+   </td>
+  </tr>
+  <tr>
+   <td>Street
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The address' street name of the customer.
+   </td>
+  </tr>
+  <tr>
+   <td>City
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The address' city or suburb of the customer.
+   </td>
+  </tr>
+    <tr>
+   <td>StateCode
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The address' state code of the customer.
+
+        QLD
+        NSW
+        SA
+        TAS
+        VIC
+        WA
+        NT
+        ACT
+   </td>
+  </tr>
+  <tr>
+   <td>PostCode
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The address' postcode of the customer.
+   </td>
+  </tr>
+  <tr>
+   <td>MoveInDate
+   </td>
+   <td>datetime
+   </td>
+   <td>Optional
+   </td>
+   <td>The date from which the customer has resided at the address.  
+Format required  YYYY-MM-DD.
+
+e.g. 1976-10-20
+   </td>
+  </tr>
+  
+  <tr>
+   <td>ResidentialStatus
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The residential status of the customer. Valid values are:
+
+        Rent
+        Own
+        Living with friends / family
+   </td>
+  </tr>
+  
+ <tr>
+   <td colspan="4" >EmploymentDetails
+   </td>
+  </tr>
+  <tr>
+   <td>EmploymentStatus
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The employment status of the customer. Valid values are
+
+        Full time
+        Part time
+        Self-employed
+        Centrelink
+        Unemployed
+        Casual
+   </td>
+  </tr>
+  <tr>
+   <td>Duration
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Required
+
+   </td>
+   <td>The employment tenure of the customer.
+
+Valid values are
+
+Less than 3 months
+3 months to 1 year
+More than 1 year
+   </td>
+  </tr>
+  <tr>
+   <td>EmployerName
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The name of customer’s employer.
+
+   </td>
+  </tr>
+  <tr>
+   <td>JobTitle
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The job title or position of the customer.
+
+   </td>
+  </tr>
+  <tr>
+   <td>NetPay
+
+   </td>
+   <td>double
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The net monthly pay of customer.  
+No currency symbols or comma separations. Format: 1000.00
+
+   </td>
+  </tr>
+  <tr>
+   <td>PayFrequency
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The pay frequency of customer. Valid values are
+
+    Weekly
+    Fortnightly
+    Monthly
+
+
+   </td>
+  </tr>
+  <tr>
+   <td>PaymentMethod
+
+   </td>
+   <td>string
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The payment method of customer. Valid values are
+
+    Paper Cheque
+    Direct Deposit
+
+   </td>
+  </tr>
+   <tr>
+   <td>NextPayDate
+
+   </td>
+   <td>datetime
+
+   </td>
+   <td>Optional
+
+   </td>
+   <td>The next pay date of the customer. 
+Format required YYYY-MM-DD.
+
+e.g. 2018-06-20
+
+   </td>
+  </tr>
+  <tr>
+   <td>LoanAmount
+   </td>
+   <td>double
+   </td>
+   <td>Required
+   </td>
+   <td>The requested loan amount of customer. No currency symbols or comma separations.  
+Format: 1000.00
+   </td>
+  </tr>
+  <tr>
+   <td>LoanPurpose
+   </td>
+   <td>string
+   </td>
+   <td>Required
+   </td>
+   <td>The purpose of the loan of the customer.  
+Valid values are:
+
+        Business expenses
+        Car Maintenance / Rego
+        Repaying Existing Debt
+        Child / Dependent Related Expenses
+        Education & Training
+        Entertainment / Leisure / Gifts
+        Home Improvements/Goods /Furniture
+        Luxury Purchase
+        Medical / Dental
+        Mortgage / Rent / Bond
+        Personal Care
+        Travel / Holiday
+        Utilities        
+   </td>
+  </tr>
+  <tr>
+   <td>Bankstatement
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td>The customer Bank Statement in JSON string format
+   </td>
+  </tr>
+  <tr>
+  <tr>
+   <td colspan="4" >CustomValues (more than 1 is allowed)
+   </td>
+  </tr>
+   <tr>
+   <td>Name
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td>The name of the additional value regarding the customer
+   </td>
+  </tr>
+   <tr>
+   <td>Value
+   </td>
+   <td>string
+   </td>
+   <td>Optional
+   </td>
+   <td> The value of the additional value regarding the customer
+   </td>
+  </tr>
+    <tr>
+   <td>SecuredLoans
+   </td>
+   <td>bool
+   </td>
+   <td>Optional
+   </td>
+   <td>This is a Boolean field to determine if the loan is secured.  true/false
+   </td>
+  </tr>
+  
+  <tr>
+   <td>MarketingConsent
+   </td>
+   <td>bool
+   </td>
+   <td>Optional
+   </td>
+   <td>This is a Boolean field to determine if the customer allows Overflow to send out marketing email/SMS.  true/false
+   </td>
+  </tr>
+  
+  <tr>
+   <td>AutoEmail
+   </td>
+   <td>bool
+   </td>
+   <td>Optional
+   </td>
+   <td>This is a Boolean field to determine if an email notification will be send to the customer about this application.  true/false
+   </td>
+  </tr>
+  
+    <tr>
+   <td>AutoSMS
+   </td>
+   <td>bool
+   </td>
+   <td>Optional
+   </td>
+   <td>This is a Boolean field to determine if an SMS notification will be send to the customer about this application.  true/false
+   </td>
+  </tr>
+  
+    <tr>
+   <td>TermsAgreed
+   </td>
+   <td>bool
+   </td>
+   <td>Required (if Immediate Response this must be True)
+   </td>
+   <td>This is a Boolean field to determine if the customer has agreed to the terms and conditions.  true/false
+   </td>
+  </tr>
+  
+    <tr>
+   <td>AcceptAntiHawking
+   </td>
+   <td>bool
+   </td>
+   <td>Required (if Immediate Response this must be True)
+   </td>
+   <td>This is a Boolean field to determine if the lead accepts the anti hawking conditions.  true/false
+   </td>
+  </tr>
+</table>
 
 
 # Example Request

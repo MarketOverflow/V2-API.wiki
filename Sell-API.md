@@ -1033,103 +1033,50 @@ The following is an example loan application request using SOAP:
 The following is an example loan application request using REST:
 ```
 {
-  "LeadGenUsername": "string",
-  "LeadGenPassword": "string",
-  "LeadGenReferenceId": "string",
-  "LeadgenSite": "string",
-  "HasOpenLoan": true,
+  "ReferenceId": "string",
   "Title": "string",
   "FirstName": "string",
   "LastName": "string",
-  "DateOfBirth": "2022-01-18T06:33:52.037Z",
+  "Email": "string",
+  "MobileNumber": "string",
+  "LandlineNumber": "string",
+  "DateOfBirth": "2022-09-12T10:10:21.078Z",
   "DriversLicense": "string",
-  "MedicareNo": "string",
-  "ResidentialStatus": "string",
-  "EmploymentStatus": "string",
   "Address": {
     "UnitNumber": "string",
     "StreetNumber": "string",
     "Street": "string",
     "City": "string",
-    "State": {
-      "Code": "string",
-      "Name": "string"
-    },
+    "StateCode": "string",
     "PostCode": "string",
-    "DateFrom": "2022-01-18T06:33:52.037Z"
+    "ResidentialStatus": "string",
+    "MoveInDate": "2022-09-12T10:10:21.078Z"
   },
-  "Contact": {
-    "Email": "string",
-    "Email2": "string",
-    "Landline": "string",
-    "Mobile": "string"
-  },
-  "Bank": {
-    "SortCode": "string",
-    "AccountNumber": "string",
-    "AccountName": "string",
-    "BankName": "string"
-  },
-  "Employer": {
-    "Address": {
-      "UnitNumber": "string",
-      "StreetNumber": "string",
-      "Street": "string",
-      "City": "string",
-      "State": {
-        "Code": "string",
-        "Name": "string"
-      },
-      "PostCode": "string",
-      "DateFrom": "2022-01-18T06:33:52.037Z"
-    },
-    "Contact": {
-      "Email": "string",
-      "Email2": "string",
-      "Landline": "string",
-      "Mobile": "string"
-    },
-    "Name": "string",
+  "EmploymentDetails": {
+    "EmploymentStatus": "string",
+    "Duration": "string",
+    "EmployerName": "string",
     "JobTitle": "string",
-    "TimeAtEmployer": "string",
-    "Industry": "string"
-  },
-  "Income": {
     "NetPay": 0,
-    "PayFrequency": "string",
-    "Other": 0,
-    "Benefits": 0,
-    "NextPayDate": "2022-01-18T06:33:52.037Z",
-    "FollowingPayDate": "2022-01-18T06:33:52.037Z",
-    "IsDirectDeposit": true
+    "PayFrequency": "string"
   },
-  "Expense": {
-    "Frequency": "string",
-    "Rent": 0,
-    "LoanCommitments": 0,
-    "Other": 0
-  },
-  "ReqLoanAmount": 0,
+  "LoanAmount": 0,
   "LoanPurpose": "string",
-  "IpAddress": "string",
-  "Product": "string",
-  "IsSecured": "string",
-  "BankDetailsJsonData": "string",
-  "CustomValues": "string",
-  "OwnVehicle": true,
-  "Notification": {
-    "AutoEmail": true,
-    "AutoSMS": true
-  },
-  "TermsAgreed": {
-    "NoBankStatement": true
-  },
-  "BankStatementProcessing": {
-    "TermsAgreed": true,
-    "NoBankStatement": true
-  },
+  "Bankstatement": "string",
+  "CustomValues": [
+    {
+      "Name": "string",
+      "Value": "string"
+    }
+  ],
+  "SecuredLoans": true,
+  "MarketingConsent": true,
+  "AutoEmail": true,
+  "AutoSMS": true,
+  "TermsAgreed": true,
   "AcceptAntiHawking": true
 }
+
 ```
 # Response
 Overflow returns the following fields in our response:

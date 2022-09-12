@@ -32,7 +32,20 @@ REST Endpoints:
 Before the affiliates can communicate to our API, they must secure the username 
 and password, which will be required in submitting customer loan data.
 ### SOAP
+Our SOAP API uses [WS-Security](https://en.wikipedia.org/wiki/WS-Security).
+```
+<soapenv:Envelope xmlns:mar="http://schemas.datacontract.org/2004/07/MarketOverflow.Soap.Contracts.DataContracts" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header>
+      <wsse:Security soapenv:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+         <wsse:UsernameToken>
+            <wsse:Username>ovf</wsse:Username>
+            <wsse:Password>3KQcd+P$</wsse:Password>
+         </wsse:UsernameToken>
+      </wsse:Security>
+   </soapenv:Header>  
+</soapenv:Envelope>
 
+```
 ### REST
 Our REST API uses [Basic Authentication](https://swagger.io/docs/specification/authentication/basic-authentication/).
 

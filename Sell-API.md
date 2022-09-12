@@ -947,108 +947,86 @@ true/false
 ## SOAP
 The following is an example loan application request using SOAP:
 ```
-<soapenv:Envelope
-    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
-    xmlns:tem="http://tempuri.org/"
-    xmlns:lead="http://schemas.datacontract.org/2004/07/Leadmarketplace.Pingtree.Contract">
-    <soapenv:Header/>
-    <soapenv:Body>
-        <tem:Sell>
-            <tem:lead>
-               <lead:AcceptAntiHawking>true</lead:AcceptAntiHawking>
-                <lead:Address>
-                    <lead:City>Mount Pleasant</lead:City>
-                    <lead:DateFrom>2016-10-12</lead:DateFrom>
-                    <lead:PostCode>6153</lead:PostCode>
-                    <lead:State>
-                        <lead:Code>WA</lead:Code>
-                        <lead:Name>Western Australia</lead:Name>
-                    </lead:State>
-                    <lead:Street>Parkside Avenue</lead:Street>
-                    <lead:StreetNumber>22</lead:StreetNumber>
-                    <lead:UnitNumber>1D</lead:UnitNumber>
-                </lead:Address>
-                <lead:Bank>
-                    <lead:AccountName>Credit24 Test</lead:AccountName>
-                    <lead:AccountNumber>123456</lead:AccountNumber>
-                    <lead:BankName>NAB</lead:BankName>
-                    <lead:SortCode>000000</lead:SortCode>
-                </lead:Bank>
-             <lead:BankDetailsJsonData />             
-                <lead:Contact>
-                     <lead:Email>test@overflow.com.au</lead:Email>
-                    <lead:Email2>test2@overflow.com.au</lead:Email2>
-                    <lead:Landline></lead:Landline>
-                    <lead:Mobile>0431245665</lead:Mobile>
-                </lead:Contact>
-                <lead:CustomValues></lead:CustomValues>
-                <lead:DateOfBirth>1981-12-30T00:00:00</lead:DateOfBirth>
-                <lead:DriversLicense>96541248</lead:DriversLicense>
-                <lead:Employer>
-                    <lead:Address>
-                        <lead:City>Highway</lead:City>
-                        <lead:DateFrom>2018-08-27T21:06:45.9753426+10:00</lead:DateFrom>
-                        <lead:PostCode>3644</lead:PostCode>
-                        <lead:State>
-                            <lead:Code>NSW</lead:Code>
-                            <lead:Name>New South Wales</lead:Name>
-                        </lead:State>
-                        <lead:Street>Goulburn</lead:Street>
-                        <lead:StreetNumber>6915</lead:StreetNumber>
-                        <lead:UnitNumber>1</lead:UnitNumber>
-                    </lead:Address>
-                    <lead:Contact>
-                        <lead:Email>test@test.com.au</lead:Email>
-                        <lead:Email2></lead:Email2>
-                        <lead:Landline>0477095252</lead:Landline>
-                        <lead:Mobile>0477095252</lead:Mobile>
-                    </lead:Contact>
-                    <lead:Industry>Apparel</lead:Industry>
-                    <lead:JobTitle>Engineer</lead:JobTitle>
-                    <lead:Name>Test Company</lead:Name>
-                    <lead:TimeAtEmployer>3 months to 1 year</lead:TimeAtEmployer>
-                </lead:Employer>
-                <lead:EmploymentStatus>Full time</lead:EmploymentStatus>
-                <lead:Expense>
-                    <lead:Frequency>Fortnightly</lead:Frequency>
-                    <lead:LoanCommitments>200</lead:LoanCommitments>
-                    <lead:Other>0</lead:Other>
-                    <lead:Rent>1000</lead:Rent>
-                </lead:Expense>
-                <lead:FirstName>John</lead:FirstName>
-                <lead:HasOpenLoan>false</lead:HasOpenLoan>
-                <lead:Income>
-                    <lead:Benefits>201</lead:Benefits>
-                    <lead:FollowingPayDate>2018-09-05T00:00:00</lead:FollowingPayDate>
-                    <lead:IsDirectDeposit>false</lead:IsDirectDeposit>
-                    <lead:NetPay>4800</lead:NetPay>
-                    <lead:NextPayDate>2019-02-15</lead:NextPayDate>
-                    <lead:Other>100</lead:Other>
-                    <lead:PayFrequency>Monthly</lead:PayFrequency>
-                </lead:Income>
-                <lead:IpAddress>127.0.0.1</lead:IpAddress>
-				<lead:IsSecured>false</lead:IsSecured>
-                <lead:LastName>Doeyd</lead:LastName>
-                <lead:LeadGenPassword>H*uj7zpyfoB</lead:LeadGenPassword>
-                <lead:LeadGenReferenceId>1</lead:LeadGenReferenceId>
-                <lead:LeadGenUsername>OverflowTest</lead:LeadGenUsername>
-                <lead:LeadgenSite>https://www.test.com.</lead:LeadgenSite>
-                <lead:LoanPurpose>Utilities</lead:LoanPurpose>
-                <lead:MedicareNo>123</lead:MedicareNo>
-                <lead:Notification>
-                    <lead:AutoEmail>true</lead:AutoEmail>
-                    <lead:AutoSMS>false</lead:AutoSMS>
-                </lead:Notification>
-                <lead:ReqLoanAmount>1500</lead:ReqLoanAmount>
-                <lead:ResidentialStatus>Living with friends / family</lead:ResidentialStatus>
-                <lead:TermsAgreed>
-                    <lead:NoBankStatement>false</lead:NoBankStatement>
-                </lead:TermsAgreed>
-                <lead:Title>Ms.</lead:Title>
-            </tem:lead>
-        </tem:Sell>
-    </soapenv:Body>
+<soapenv:Envelope xmlns:mar="http://schemas.datacontract.org/2004/07/MarketOverflow.Soap.Contracts.DataContracts" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header>
+      <wsse:Security soapenv:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+         <wsse:UsernameToken>
+            <wsse:Username>ovf</wsse:Username>
+            <wsse:Password >3KQcd+P$</wsse:Password>
+         </wsse:UsernameToken>
+      </wsse:Security>
+   </soapenv:Header>
+   <soapenv:Body>
+      <tem:Sell>
+         <tem:lead>
+            <!--Optional:-->
+            <mar:ReferenceId>1</mar:ReferenceId>
+            <!--Optional:-->
+            <mar:Title>Mr.</mar:Title>
+            <mar:FirstName>Layton</mar:FirstName>
+            <mar:LastName>Brookss</mar:LastName>
+            <mar:Email>layton@mail.com</mar:Email>
+            <mar:MobileNumber>0412345677</mar:MobileNumber>
+            <!--Optional:-->
+            <mar:LandlineNumber>12345679</mar:LandlineNumber>
+            <mar:DateOfBirth>1988-04-15</mar:DateOfBirth>
+            <!--Optional:-->
+            <mar:DriversLicense>123abc123</mar:DriversLicense>
+            <mar:Address>
+               <!--Optional:-->
+               <mar:UnitNumber>1A</mar:UnitNumber>
+               <mar:StreetNumber>14</mar:StreetNumber>
+               <mar:Street>Red Alley</mar:Street>
+               <mar:City>Brisbane</mar:City>
+               <mar:StateCode>NSW</mar:StateCode>
+               <mar:PostCode>12345</mar:PostCode>
+               <mar:ResidentialStatus>Living with friends/family</mar:ResidentialStatus>
+               <!--Optional:-->
+               <mar:MoveInDate>2018-07-15</mar:MoveInDate>
+            </mar:Address>
+            <mar:EmploymentDetails>
+               <mar:EmploymentStatus>Casual</mar:EmploymentStatus>
+               <mar:Duration>More than 1 year</mar:Duration>
+               <!--Optional:-->
+               <mar:EmployerName>Overflow</mar:EmployerName>
+               <!--Optional:-->
+               <mar:JobTitle>IT</mar:JobTitle>
+               <!--Optional:-->
+               <mar:NetPay>150</mar:NetPay>
+               <!--Optional:-->
+               <mar:PayFrequency>Monthly</mar:PayFrequency>
+               <!--Optional:-->
+               <mar:PaymentMethod>Paper Cheque</mar:PaymentMethod>
+               <!--Optional:-->
+               <mar:NextPayDate>2021-07-05</mar:NextPayDate>
+            </mar:EmploymentDetails>
+            <mar:LoanAmount>1000</mar:LoanAmount>
+            <mar:LoanPurpose>Other</mar:LoanPurpose>
+            <!--Optional:-->
+            <mar:Bankstatement/>
+            <!--Optional:-->
+            <mar:CustomValues>
+               <mar:CustomValue>
+                  <mar:Name>CredfinApplicationId</mar:Name>
+                  <mar:Value>1111111</mar:Value>
+               </mar:CustomValue>
+            </mar:CustomValues>
+            <mar:SecuredLoans>false</mar:SecuredLoans>
+            <!--Optional:-->
+            <mar:MarketingConsent>true</mar:MarketingConsent>
+            <!--Optional:-->
+            <mar:AutoEmail>true</mar:AutoEmail>
+            <!--Optional:-->
+            <mar:AutoSMS>true</mar:AutoSMS>
+            <!--Optional:-->
+            <mar:TermsAgreed>true</mar:TermsAgreed>
+		    <!--Optional:-->
+            <mar:AcceptAntiHawking>true</mar:AcceptAntiHawking>
+         </tem:lead>
+      </tem:Sell>
+   </soapenv:Body>
 </soapenv:Envelope>
+
 ```
 
 ## REST

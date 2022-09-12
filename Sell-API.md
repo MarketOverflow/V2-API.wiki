@@ -720,3 +720,65 @@ The following is an example loan application request using REST:
 }
 
 ```
+# Understanding the response
+Our API will return a response message indicating if the application was accepted or denied.
+
+## Fields
+<table>
+  <tr>
+   <td><strong>Parameter</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>IsSold
+   </td>
+   <td>Indicates the request status, expected values are: 
+
+
+True – if the request is a success.
+
+False – if failed request.
+   </td>
+  </tr>
+  <tr>
+   <td>RedirectUrl
+   </td>
+   <td>This will return a URL to which the customer must be redirected in order to complete the application. 
+   </td>
+  </tr>
+  <tr>
+   <td>Commission
+   </td>
+   <td>If Immediate Response will return the expected commission for the customer
+   </td>
+  </tr>
+<tr>
+  <tr>
+   <td colspan="2" >Errors
+   </td>
+  </tr>
+  <tr>
+   <td>Code
+   </td>
+   <td>Code for any errors or validation issues encountered
+   </td>
+  </tr>
+ <tr>
+   <td>Message
+   </td>
+   <td>Message for any errors or validation issues encountered
+   </td>
+  </tr>
+</table>
+
+# Example Successful Response
+## SOAP
+The following is an example of a SOAP response message:
+```
+```
+## REST
+The following is an example of a REST response message:
+```
+```

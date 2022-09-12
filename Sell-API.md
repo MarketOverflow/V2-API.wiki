@@ -27,11 +27,10 @@ REST Endpoints:
 * https://test.overflowhub.com.au//api/v1/sell
 * https://overflowhub.com.au/api/v1/sell
 
-# Process
-## Authentication
+# Authentication
 Before the affiliates can communicate to our API, they must secure the username 
 and password, which will be required in submitting customer loan data.
-### SOAP
+## SOAP
 Our SOAP API uses [WS-Security](https://en.wikipedia.org/wiki/WS-Security).
 ```
 <soapenv:Envelope xmlns:mar="http://schemas.datacontract.org/2004/07/MarketOverflow.Soap.Contracts.DataContracts" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
@@ -46,7 +45,7 @@ Our SOAP API uses [WS-Security](https://en.wikipedia.org/wiki/WS-Security).
 </soapenv:Envelope>
 
 ```
-### REST
+## REST
 Our REST API uses [Basic Authentication](https://swagger.io/docs/specification/authentication/basic-authentication/).
 
 You must encode your given username and password joined by a single colon using [base64](https://en.wikipedia.org/wiki/Base64).
@@ -62,11 +61,11 @@ This value must be supplied in the request header **Authorization: Basic <base64
 In addition, the API is only accessible via [HTTPS](https://en.wikipedia.org/wiki/HTTPS).
 
 
-## Customer Loan data as Parameters
+# Customer Loan data as Parameters
 Collect the information needed for the loan application from your site, which will be filled as 
 parameters to the SOAP message/envelope Or REST parameter.  
 
-# Request Parameter
+## Request Parameter
 The request takes the following parameters:
 
 <table>

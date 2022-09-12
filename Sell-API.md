@@ -37,8 +37,8 @@ Our SOAP API uses [WS-Security](https://en.wikipedia.org/wiki/WS-Security).
    <soapenv:Header>
       <wsse:Security soapenv:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
          <wsse:UsernameToken>
-            <wsse:Username>ovf</wsse:Username>
-            <wsse:Password>3KQcd+P$</wsse:Password>
+            <wsse:Username>DummyJourney</wsse:Username>
+            <wsse:Password>DummyJourney</wsse:Password>
          </wsse:UsernameToken>
       </wsse:Security>
    </soapenv:Header>  
@@ -54,9 +54,9 @@ You can try encoding sample credentials [here](https://www.base64encode.org).
 
 This value must be supplied in the request header **Authorization: Basic <base64_encoded_credentials>**.
 
-**Example Credentials**: Username: **ovf**  Password: **3KQcd+P$**
+**Example Credentials**: Username: **DummyJourney**  Password: **DummyJourney**
 
-**Request Header**: Authorization: **Basic b3ZmIDozS1FjZCtQJA==**
+**Request Header**: Authorization: **Basic RHVtbXlKb3VybmV5OkR1bW15Sm91cm5leQ==**
 
 In addition, the API is only accessible via [HTTPS](https://en.wikipedia.org/wiki/HTTPS).
 
@@ -412,23 +412,7 @@ No currency symbols or comma separations. Format: 1000.00
 
    </td>
   </tr>
-  <tr>
-   <td>PaymentMethod
-
-   </td>
-   <td>string
-
-   </td>
-   <td>Optional
-
-   </td>
-   <td>The payment method of customer. Valid values are
-
-    Paper Cheque
-    Direct Deposit
-
-   </td>
-  </tr>
+ 
    <tr>
    <td>NextPayDate
 
@@ -593,8 +577,8 @@ The following is an example loan application request using SOAP:
    <soapenv:Header>
       <wsse:Security soapenv:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
          <wsse:UsernameToken>
-            <wsse:Username>ovf</wsse:Username>
-            <wsse:Password >3KQcd+P$</wsse:Password>
+            <wsse:Username>DummyJourney</wsse:Username>
+            <wsse:Password>DummyJourney</wsse:Password>
          </wsse:UsernameToken>
       </wsse:Security>
    </soapenv:Header>
@@ -636,14 +620,10 @@ The following is an example loan application request using SOAP:
                <!--Optional:-->
                <mar:NetPay>150</mar:NetPay>
                <!--Optional:-->
-               <mar:PayFrequency>Monthly</mar:PayFrequency>
-               <!--Optional:-->
-               <mar:PaymentMethod>Paper Cheque</mar:PaymentMethod>
-               <!--Optional:-->
-               <mar:NextPayDate>2021-07-05</mar:NextPayDate>
+               <mar:PayFrequency>Monthly</mar:PayFrequency>              
             </mar:EmploymentDetails>
             <mar:LoanAmount>1000</mar:LoanAmount>
-            <mar:LoanPurpose>Other</mar:LoanPurpose>
+            <mar:LoanPurpose>Business Expenses</mar:LoanPurpose>
             <!--Optional:-->
             <mar:Bankstatement/>
             <!--Optional:-->
@@ -675,40 +655,40 @@ The following is an example loan application request using SOAP:
 The following is an example loan application request using REST:
 ```
 {
-  "ReferenceId": "string",
-  "Title": "string",
-  "FirstName": "string",
-  "LastName": "string",
-  "Email": "string",
-  "MobileNumber": "string",
-  "LandlineNumber": "string",
-  "DateOfBirth": "2022-09-12T10:10:21.078Z",
-  "DriversLicense": "string",
+  "ReferenceId": "1234",
+  "Title": "Mr.",
+  "FirstName": "Layton",
+  "LastName": "Brookes",
+  "Email": "layton@brooks.com",
+  "MobileNumber": "0412345677",
+  "LandlineNumber": "0412345677",
+  "DateOfBirth": "1988-04-15",
+  "DriversLicense": "",
   "Address": {
-    "UnitNumber": "string",
-    "StreetNumber": "string",
-    "Street": "string",
-    "City": "string",
-    "StateCode": "string",
-    "PostCode": "string",
-    "ResidentialStatus": "string",
-    "MoveInDate": "2022-09-12T10:10:21.078Z"
+    "UnitNumber": "1",
+    "StreetNumber": "1",
+    "Street": "Street",
+    "City": "City",
+    "StateCode": "NSW",
+    "PostCode": "1234",
+    "ResidentialStatus": "Living with friends/family",
+    "MoveInDate": "1988-04-15"
   },
   "EmploymentDetails": {
-    "EmploymentStatus": "string",
-    "Duration": "string",
-    "EmployerName": "string",
-    "JobTitle": "string",
-    "NetPay": 0,
-    "PayFrequency": "string"
+    "EmploymentStatus": "Casual",
+    "Duration": "More than 1 year",
+    "EmployerName": "Overflow",
+    "JobTitle": "IT",
+    "NetPay": 1000,
+    "PayFrequency": "Monthly"
   },
-  "LoanAmount": 0,
-  "LoanPurpose": "string",
-  "Bankstatement": "string",
+  "LoanAmount": 1000,
+  "LoanPurpose": "Business expenses",
+  "Bankstatement": null,
   "CustomValues": [
     {
-      "Name": "string",
-      "Value": "string"
+      "Name": "CredfinApplicationId",
+      "Value": "11111"
     }
   ],
   "SecuredLoans": true,
@@ -802,6 +782,13 @@ The following is an example of a SOAP response message:
 ## REST
 The following is an example of a REST response message:
 ```
+{
+  "IsSold": true,
+  "RedirectUrl": "https://test.overflowhub.com.au/v1/lead?id=d52f5bb8-a5c1-4ec5-9019-b4adde89baf1",
+  "Commission": 0,
+  "Errors": null
+}
+
 ```
 # Example Response With Validation Errors
 

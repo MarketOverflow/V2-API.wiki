@@ -64,52 +64,8 @@ In addition, the API is only accessible via [HTTPS](https://en.wikipedia.org/wik
 
 ## Customer Loan data as Parameters
 Collect the information needed for the loan application from your site, which will be filled as 
-parameters to the SOAP message/envelope.  For information about SOAP envelope, please see 
-https://www.w3.org/TR/2000/NOTE-SOAP-20000508/.
+parameters to the SOAP message/envelope Or REST parameter.  
 
-## Request Submission
-Submit the request to the API with the required data/parameters. Please see section 
-
-## Overflow Response
-Overflow API returns a response message indicating if the application was accepted or denied.
-
-If the application is accepted, the customer must complete the process with the lender that 
-accepted the application. The **RedirectUrl** parameter in the response message provides the URL 
-to complete the process.
-
-```
-<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
-   <s:Body>
-      <SellResponse xmlns="http://tempuri.org/">
-         <SellResult xmlns:a="http://schemas.datacontract.org/2004/07/Leadmarketplace.Pingtree.Contract" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
-            <a:Commission>0</a:Commission>
-            <a:ErrorMessage/>
-            <a:LeadGenName/>             
-<a:RedirectUrl>https://www.overflow.com.au/v1/lead?lid=190EBFE37ED-69671EC272F-AB52256737-2EE416FDD6F-16-X03</a:RedirectUrl>
-            <a:Sold>true</a:Sold>
-         </SellResult>
-      </SellResponse>
-   </s:Body>
-</s:Envelope>
-```
-If the application is denied, the Sold parameter will return a false response.
-```
-<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
-   <s:Body>
-      <SellResponse xmlns="http://tempuri.org/">
-         <SellResult xmlns:a="http://schemas.datacontract.org/2004/07/Leadmarketplace.Pingtree.Contract" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
-            <a:Commission>0.0000</a:Commission>
-            <a:ErrorMessage/>
-            <a:LeadGenName/>
-            <a:RedirectUrl/>
-            <a:Sold>false</a:Sold>
-         </SellResult>
-      </SellResponse>
-   </s:Body>
-</s:Envelope>
-
-
-```
 # Request Parameter
 The request takes the following parameters:
 

@@ -777,6 +777,67 @@ False – if failed request.
 ## SOAP
 The following is an example of a SOAP response message:
 ```
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:u="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+   <s:Header>
+      <o:Security s:mustUnderstand="1" xmlns:o="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+         <u:Timestamp u:Id="_0">
+            <u:Created>2022-09-12T13:15:03.339Z</u:Created>
+            <u:Expires>2022-09-12T13:20:03.339Z</u:Expires>
+         </u:Timestamp>
+      </o:Security>
+   </s:Header>
+   <s:Body>
+      <SellResponse xmlns="http://tempuri.org/">
+         <SellResult xmlns:a="http://schemas.datacontract.org/2004/07/MarketOverflow.Soap.Contracts.DataContracts" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+            <a:IsSold>true</a:IsSold>
+            <a:RedirectUrl>https://test.overflowhub.com.au/v1/lead?id=eb7a940f-fbd8-430f-bde4-d727f093782e</a:RedirectUrl>
+            <a:Commission>0</a:Commission>
+            <a:Errors i:nil="true"/>
+         </SellResult>
+      </SellResponse>
+   </s:Body>
+</s:Envelope>
+
+```
+## REST
+The following is an example of a REST response message:
+```
+```
+# Example Response With Validation Errors
+
+## SOAP
+The following is an example of a SOAP response message:
+```
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:u="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+   <s:Header>
+      <o:Security s:mustUnderstand="1" xmlns:o="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+         <u:Timestamp u:Id="_0">
+            <u:Created>2022-09-12T13:16:10.138Z</u:Created>
+            <u:Expires>2022-09-12T13:21:10.138Z</u:Expires>
+         </u:Timestamp>
+      </o:Security>
+   </s:Header>
+   <s:Body>
+      <SellResponse xmlns="http://tempuri.org/">
+         <SellResult xmlns:a="http://schemas.datacontract.org/2004/07/MarketOverflow.Soap.Contracts.DataContracts" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+            <a:IsSold>false</a:IsSold>
+            <a:RedirectUrl i:nil="true"/>
+            <a:Commission>0</a:Commission>
+            <a:Errors>
+               <a:SellError>
+                  <a:Code>422</a:Code>
+                  <a:Message>FirstName is required.</a:Message>
+               </a:SellError>
+               <a:SellError>
+                  <a:Code>422</a:Code>
+                  <a:Message>LastName is required.</a:Message>
+               </a:SellError>
+            </a:Errors>
+         </SellResult>
+      </SellResponse>
+   </s:Body>
+</s:Envelope>
+
 ```
 ## REST
 The following is an example of a REST response message:

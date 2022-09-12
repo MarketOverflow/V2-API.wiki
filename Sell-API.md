@@ -717,9 +717,9 @@ Our API will return a response message indicating if the application was accepte
    <td>Indicates the request status, expected values are: 
 
 
-True – if the request is a success.
+True – if the request is a success (If Immediate Response the lead is sold to a lender).
 
-False – if failed request.
+False – if failed request (If Immediate Response the lead is not sold to a lender).
    </td>
   </tr>
   <tr>

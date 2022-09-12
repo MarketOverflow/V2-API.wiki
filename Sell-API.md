@@ -842,4 +842,19 @@ The following is an example of a SOAP response message:
 ## REST
 The following is an example of a REST response message:
 ```
+{
+  "IsSold": false,
+  "RedirectUrl": null,
+  "Commission": 0,
+  "Errors": [
+    {
+      "Code": "422",
+      "Message": "FirstName is required."
+    },
+    {
+      "Code": "422",
+      "Message": "LastName is required."
+    }
+  ]
+}
 ```

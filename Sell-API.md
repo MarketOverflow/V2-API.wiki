@@ -473,7 +473,7 @@ Valid values are:
    </td>
    <td>Optional
    </td>
-   <td>The customer Bank Statement in JSON string format
+   <td>The customer Bank Statement in JSON string format. Required if using immediate response.
    </td>
   </tr>
 <tr>

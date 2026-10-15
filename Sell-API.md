@@ -24,7 +24,7 @@ XSD: https://overflowhub.com.au/PingTreeService.svc?xsd=xsd2
 You can integrate using REST (REpresentational State Transfer) over HTTP. REST is a software architectural style that defines a set of constraints to be used for creating web services. Web services that conform to the REST architectural style, termed RESTful web services, provide interoperability between computer systems on the Internet. RESTful web services allow the requesting systems to access and manipulate textual representations of web resources by using a uniform and predefined set of stateless operations.
 
 REST Endpoints:
-* https://test.overflowhub.com.au//api/v1/sell
+* https://test.overflowhub.com.au/api/v1/sell
 * https://overflowhub.com.au/api/v1/sell
 
 # Authentication

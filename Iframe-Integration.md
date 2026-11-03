@@ -8,12 +8,12 @@
 <h2 id="before-you-start">Before you start</h2>
 <p>You need two values for every embed, plus the right environment URL.</p>
 <table><thead><tr><th>Parameter</th><th>Who provides it</th><th>What it is</th><th>Example</th></tr></thead><tbody><tr><td><code>affiliateId</code></td><td>Us, during onboarding</td><td>Your unique partner identifier. It is the same on every page you embed the iframe on.</td><td><code>37</code></td></tr><tr><td><code>referenceid</code></td><td>You</td><td>The ID of the lead in <strong>your</strong> system. Use a new, unique value per customer so we can match the application back to your record.</td><td><code>LEAD-000123</code></td></tr></tbody></table>
-<table><thead><tr><th>Environment</th><th>Base URL</th><th>Use for</th></tr></thead><tbody><tr><td>Test</td><td><code>https://test.overflowhub.com.au/Application</code></td><td>Building and testing your integration</td></tr><tr><td>Production</td><td>Provided at go-live</td><td>Live customer traffic</td></tr></tbody></table>
+<table><thead><tr><th>Environment</th><th>Base URL</th><th>Use for</th></tr></thead><tbody><tr><td>Test</td><td><code>https://test.overflowhub.com.au/Application</code></td><td>Building and testing your integration</td></tr><tr><td>Production</td><td><code>https://overflowhub.com.au/Application</code></td><td>Live customer traffic</td></tr></tbody></table>
 <p>Do not put personal information (names, emails, phone numbers) in the reference ID. It appears in the page URL and can end up in browser history and logs.</p>
 <h2 id="building-the-iframe-url">Building the iframe URL</h2>
 <p>Append both parameters to the base URL as a query string:</p>
 <pre><code>https://test.overflowhub.com.au/Application?affiliateId=37&amp;referenceid=LEAD-000123</code></pre>
-<ul><li><p>Parameter names must be spelled exactly as shown: <code>affiliateId</code> and <code>referenceid</code>.</p></li><li><p>URL-encode the reference ID if it can contain spaces or symbols such as <code>&amp;</code>, <code>#</code> or <code>+</code>.</p></li><li><p>If you generate the page server-side, build the URL there. If you build it in the browser, use <code>encodeURIComponent</code>:</p></li></ul>
+<ul><li><p>Parameter names must be spelt exactly as shown: <code>affiliateId</code> and <code>referenceid</code>.</p></li><li><p>URL-encode the reference ID if it can contain spaces or symbols such as <code>&amp;</code>, <code>#</code> or <code>+</code>.</p></li><li><p>If you generate the page server-side, build the URL there. If you build it in the browser, use <code>encodeURIComponent</code>:</p></li></ul>
 <pre><code class="language-javascript">var baseUrl = &quot;https://test.overflowhub.com.au/Application&quot;;
 var affiliateId = &quot;37&quot;;            // provided by us
 var referenceId = &quot;LEAD-000123&quot;;   // your lead ID

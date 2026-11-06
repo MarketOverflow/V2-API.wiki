@@ -67,11 +67,7 @@ if (footer) { footer.style.display = &quot;none&quot;; }
 }
 });
  
-window.addEventListener(&quot;message&quot;, function (e) {
-if (e.origin !== ALLOWED_ORIGIN) { return; }
-var data = e.data;
-if (!data \|\| typeof data !== &quot;object&quot;) { return; }
- 
+
 // Resize the iframe to fit the current step.
 if (data.hasOwnProperty(&quot;OrbFrameHeight&quot;)) {
 iframeContainer.style.height = data.OrbFrameHeight + &quot;px&quot;;

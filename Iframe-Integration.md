@@ -51,38 +51,34 @@ title=&quot;Application form&quot;&gt;
 &lt;footer class=&quot;footer&quot;&gt;...&lt;/footer&gt;
  
 &lt;script&gt;
-// Only accept messages from the application iframe&#39;s domain.
-var ALLOWED_ORIGIN = &quot;https://test.overflowhub.com.au&quot;;
- 
-var iframeContainer = document.getElementById(&quot;iframe-container&quot;);
-var iframe = document.getElementById(&quot;orb-iframe&quot;);
-var pageLoadCounter = 0;
- 
-// Hide your page footer after the first step so the form has full focus.
-iframe.addEventListener(&quot;load&quot;, function () {
-pageLoadCounter++;
-if (pageLoadCounter &gt; 1) {
-var footer = document.querySelector(&quot;.footer&quot;);
-if (footer) { footer.style.display = &quot;none&quot;; }
-}
-});
- 
+var iframeContainer = document.getElementById("iframe-container");
+        var iframe = document.querySelector('iframe');
+        var pageLoadCounter = 0;
 
-// Resize the iframe to fit the current step.
-if (data.hasOwnProperty(&quot;OrbFrameHeight&quot;)) {
-iframeContainer.style.height = data.OrbFrameHeight + &quot;px&quot;;
-}
- 
-// A new step has loaded: scroll the customer back to the top.
-if (data.hasOwnProperty(&quot;OrbPageLoaded&quot;)) {
-window.scrollTo(0, 0);
-}
- 
-// The journey is finished: send the customer to the next page.
-if (data.hasOwnProperty(&quot;JourneyRedirect&quot;)) {
-window.location.href = data.JourneyRedirect;
-}
-});
+        iframe.addEventListener('load', function () {
+            pageLoadCounter++;
+            if (pageLoadCounter > 1) {
+                document.querySelector('.footer').style.display = 'none';
+            }
+        });
+
+        window.onmessage = function (e) {
+            if (e.data.hasOwnProperty("OrbFrameHeight")) {
+                iframeContainer.style.height = e.data.OrbFrameHeight + 'px';
+            }
+
+            if (e.data.hasOwnProperty("OrbPageLoaded")) {
+                window.scrollTo(0, 0);
+            }
+
+            if (e.data.hasOwnProperty("OrbPageLoaded")) {
+                window.scrollTo(0, 0);
+            }
+
+            if (e.data.hasOwnProperty("JourneyRedirect")) {
+                window.location.href = e.data.JourneyRedirect;
+            }
+        };
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
